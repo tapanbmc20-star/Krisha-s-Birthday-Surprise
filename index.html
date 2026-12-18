@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Universe Krisha❤️Tapan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080615;
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+section {
+    min-height: 100vh;
+    padding: 90px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+section > * {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: #ffc5e5;
+    text-shadow: 0 0 25px #ff68c5;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #ffb5db;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    max-width: 650px;
+    color: #e9dff2;
+}
+
+button {
+    background: linear-gradient(135deg, #ff65b5, #a66bff);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 20px 8px;
+    box-shadow: 0 0 25px #d34aaf66;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px #ff68c5;
+}
+
+.small {
+    color: #c7b5db;
+    font-size: .95rem;
+    margin-top: 15px;
+}
+
+/* Opening */
+#opening {
+    background:
+      radial-gradient(ellipse at 50% 50%, #382052 0%, #110c27 45%, #080615 100%);
+}
+
+.subtitle {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #e9b9e7;
+    font-size: .8rem;
+}
+
+/* Birthday cake */
+.cake {
+    position: relative;
+    width: 170px;
+    height: 120px;
+    margin: 85px auto 45px;
+}
+
+.cake-base {
+    position: relative;
+    bottom: 0;
+    width: 170px;
+    height: 85px;
+    background: linear-gradient(#ffb0d4, #d95e9e);
+    border-radius: 15px 15px 25px 25px;
+    box-shadow: 0 12px 30px #ff68c555;
+}
+
+.cake-base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: #ffe0ef;
+    border-radius: 50%;
+}
+
+.candle {
+    position: absolute;
+    width: 12px;
+    height: 45px;
+    background: repeating-linear-gradient(
+      45deg, #fff 0 5px, #ff72b5 5px 10px
+    );
+    top: -35px;
+    left: 79px;
+    border-radius: 4px;
+}
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    background: #ffd45e;
+    border-radius: 50% 50% 50% 50%;
+    top: -25px;
+    left: -2px;
+    box-shadow: 0 0 25px #ffbd43;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    to { transform: scale(.8); opacity: .7; }
+}
+
+#candleMessage {
+    min-height: 35px;
+    color: #ffd1e8;
+}
+
+/* Reasons */
+.reason-card {
+    border: 1px solid #e6a6dc66;
+    background: #ffffff0b;
+    padding: 35px 25px;
+    border-radius: 22px;
+    max-width: 550px;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 35px #d85ab522;
+}
+
+/* Gallery */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px;
+    margin-top: 30px;
+}
+
+.gallery img {
+    width: min(250px, 80vw);
+    height: 300px;
+    object-fit: cover;
+    border: 7px solid white;
+    border-bottom: 30px solid white;
+    border-radius: 5px;
+    transform: rotate(-3deg);
+    box-shadow: 0 8px 30px #0008;
+    transition: .3s;
+}
+
+.gallery img:nth-child(2) {
+    transform: rotate(3deg);
+}
+
+.gallery img:hover {
+    transform: rotate(0) scale(1.06);
+}
+
+/* Letter */
+.envelope {
+    font-size: 90px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: scale(1.15);
+}
+
+#letter {
+    display: none;
+    max-width: 650px;
+    padding: 35px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff0f5, #f6d9ff);
+    color: #552d55;
+    line-height: 2;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+#letter p {
+    color: #552d55;
+    font-size: 1.08rem;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8ac9;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 5;
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    padding: 35px;
+    color: #c9a5ce;
+}
+
+
+/* ===== GALAXY PAGE TRANSITIONS ===== */
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+section {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-y: auto;
+    padding: 70px 20px;
+    z-index: 2;
+}
+
+section.scene-active {
+    display: flex;
+}
+
+section.scene-enter {
+    animation: galaxySceneIn 1s cubic-bezier(.18,.75,.25,1) both;
+}
+
+section.scene-exit {
+    animation: galaxySceneOut .7s ease-in both;
+    pointer-events: none;
+}
+
+@keyframes galaxySceneIn {
+    from { opacity: 0; transform: scale(.18); filter: blur(18px); }
+    65% { opacity: 1; }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes galaxySceneOut {
+    from { opacity: 1; transform: scale(1); filter: blur(0); }
+    to { opacity: 0; transform: scale(2.2); filter: blur(12px); }
+}
+
+#galaxyWarp {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(.08);
+    background: radial-gradient(circle at center,
+        #fff 0%, #ffd5f1 2%, #b65cff 7%,
+        #422078 20%, #130b2d 48%, #05020d 75%);
+}
+
+#galaxyWarp.warp-active {
+    animation: galaxyWarpEffect 1.15s ease-in-out both;
+}
+
+@keyframes galaxyWarpEffect {
+    0% { opacity: 0; transform: scale(.08); }
+    38% { opacity: .98; transform: scale(1.4); }
+    70% { opacity: .85; transform: scale(2.8); }
+    100% { opacity: 0; transform: scale(4.5); }
+}
+
+footer {
+    display: none;
+}
+
+
+/* ===== REAL MILKY WAY + CONTINUOUS CAMERA JOURNEY ===== */
+.photo-credit {
+    position: fixed;
+    right: 10px;
+    bottom: 8px;
+    z-index: 10;
+    font: 10px/1.4 Arial, sans-serif;
+    color: rgba(255,255,255,.58);
+    text-shadow: 0 1px 5px #000;
+}
+.photo-credit a { color: rgba(255,220,245,.82); }
+body {
+    background: #02030a;
+}
+
+#galaxyBackground {
+    position: fixed;
+    inset: -3%;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(2, 3, 12, .34), rgba(2, 3, 12, .58)),
+      url("https://upload.wikimedia.org/wikipedia/commons/6/60/ESO_-_Milky_Way.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    transform: scale(1.08);
+    will-change: transform, filter;
+    transition: filter .5s ease;
+}
+
+#galaxyBackground::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 48%, transparent 5%, rgba(2,3,12,.08) 42%, rgba(2,3,12,.72) 100%),
+      linear-gradient(90deg, rgba(2,3,12,.28), transparent 35%, transparent 65%, rgba(2,3,12,.28));
+}
+
+body.camera-zooming #galaxyBackground {
+    animation: realGalaxyTravel 1.65s cubic-bezier(.15,.72,.18,1) both;
+    filter: brightness(1.22) saturate(1.18);
+}
+
+@keyframes realGalaxyTravel {
+    0%   { transform: scale(1.08); filter: brightness(.9) blur(0); }
+    35%  { transform: scale(2.0); filter: brightness(1.2) blur(1px); }
+    72%  { transform: scale(4.0); filter: brightness(1.45) blur(3px); }
+    100% { transform: scale(1.08); filter: brightness(1) blur(0); }
+}
+
+section.scene-exit {
+    animation: contentFlyIntoGalaxy .72s cubic-bezier(.55,.05,.8,.35) both;
+}
+
+section.scene-enter {
+    animation: contentArrivesFromGalaxy 1.25s cubic-bezier(.16,.78,.22,1) both;
+}
+
+@keyframes contentFlyIntoGalaxy {
+    from { opacity: 1; transform: scale(1); filter: blur(0); }
+    to   { opacity: 0; transform: scale(2.15); filter: blur(10px); }
+}
+
+@keyframes contentArrivesFromGalaxy {
+    0%   { opacity: 0; transform: scale(.48); filter: blur(14px); }
+    55%  { opacity: 1; }
+    100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+/* Keep the star particles above the photo, but below the birthday content. */
+#stars {
+    z-index: 0;
+    opacity: .72;
+}
+
+section {
+    background: transparent !important;
+    z-index: 2;
+}
+
+section > * {
+    text-shadow: 0 2px 14px rgba(0,0,0,.55);
+}
+
+.reason-card,
+#letter {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.camera-zooming #galaxyBackground,
+    section.scene-enter,
+    section.scene-exit {
+        animation-duration: .01ms !important;
+    }
+}
+
+/* Final photo becomes the universe background */
+
+#galaxyBackground::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: url("final-photo.jpeg") center center / cover no-repeat;
+    opacity: 0;
+    transform: scale(0.08);
+}
+
+body.final-photo-mode #galaxyBackground::before {
+    animation: finalPhotoZoom 2.5s ease-in-out forwards;
+}
+
+@keyframes finalPhotoZoom {
+    0% {
+        opacity: 0;
+        transform: scale(0.08);
+    }
+    35% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Hide the original small photo after zoom */
+body.final-photo-mode #finalScene img {
+    display: none;
+}
+/* Black text only on final page */
+
+body.final-photo-mode #finalScene h1,
+body.final-photo-mode #finalScene h2,
+body.final-photo-mode #finalScene p,
+body.final-photo-mode #finalScene .subtitle {
+    color: #000000 !important;
+    text-shadow: none !important;
+}
+
+body.final-photo-mode #finalScene {
+    background: transparent !important;
+}
+</style>
+</head>
+
+<body>
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()"
+style="position:fixed; top:20px; right:20px; z-index:999;
+border-radius:50%; padding:14px; font-size:20px;">
+    🎵
+</button>
+<div id="galaxyBackground" aria-hidden="true"></div>
+<canvas id="stars"></canvas>
+
+<div class="photo-credit">
+  Milky Way photograph: ESO/S. Brunier ·
+  <a href="https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg" target="_blank" rel="noopener">image source</a>
+  · CC BY 4.0
+</div>
+
+<!-- SCENE 1 -->
+<section id="opening" class="scene-active">
+    <div class="subtitle">A little something for someone special</div>
+
+    <h1>Hey, Dr.Krisha ❤️</h1>
+
+    <p>
+      In this infinitely large universe,
+      there are billions of stars,
+      countless galaxies and endless places to wander...
+      <br><br>
+      But somehow, among all this vastness,
+      I found a place that feels like home.
+    </p>
+
+    <h2 style="margin-top:30px;">You are my Home.</h2>
+
+    <button onclick="goTo('birthday')">
+      Enter Our Universe ✨
+    </button>
+</section>
+
+<!-- SCENE 2 -->
+<section id="birthday">
+    <div class="subtitle">December 19, 2026 · Your special day</div>
+
+    <h1>Happy Birthday! MY QUEEN</h1>
+
+    <p>
+      Today the world celebrates your existence.
+      And somewhere in this world,
+      there's a person who feels incredibly lucky
+      that you exist in his universe.
+    </p>
+
+    <div class="cake">
+        <div class="cake-base">
+            <div class="candle">
+                <div class="flame" id="flame"></div>
+            </div>
+        </div>
+    </div>
+
+    <p id="candleMessage">Make a wish, Krisha! 🕯️</p>
+
+    <button onclick="blowCandle()">
+      Blow the candle 🎂
+    </button>
+
+    <button onclick="goTo('reasons')">
+      Continue ❤️
+    </button>
+</section>
+
+<!-- SCENE 3 -->
+<section id="reasons">
+    <div class="subtitle">A few things about you</div>
+    <h2>Why you're special ❤️</h2>
+
+    <div class="reason-card">
+        <p id="reasonText">
+          There's something beautiful about the way you make ordinary moments feel special.
+        </p>
+    </div>
+
+    <button onclick="nextReason()">
+      Tell me another reason ✨
+    </button>
+
+    <button onclick="goTo('memories')">
+      Our memories 📸
+    </button>
+</section>
+
+<!-- SCENE 4 -->
+<section id="memories">
+    <div class="subtitle">Little pieces of forever</div>
+    <h2>Our Little World 📸</h2>
+
+    <p>
+      Some moments are too beautiful to be forgotten.
+      US in the 7 months of timeline.
+    </p>
+
+    <div class="gallery">
+        <img src="krisha1.jpeg" alt="A special memory">
+        <img src="krisha2.jpeg" alt="Another special memory">
+        <img src="krisha3.jpeg" alt="A beautiful moment">
+        <img src="krisha4.jpeg" alt="A beautiful moment">
+    </div>
+
+    <button onclick="goTo('letterSection')">
+      One last thing 💌
+    </button>
+</section>
+
+<!-- SCENE 5 -->
+<section id="letterSection">
+    <div class="subtitle">Something from my heart</div>
+
+    <h2>A Letter For You</h2>
+
+    <p>
+      There are some things that are easier to feel
+      than to explain.
+    </p>
+
+    <div class="envelope" onclick="openLetter()">
+      💌
+    </div>
+
+    <p class="small">Tap the envelope to open your letter</p>
+
+    <div id="letter">
+      <h2 style="color:#b84f91;">Dear Krisha,</h2>
+
+      <p>
+        Happy Birthday, my favourite person. ❤️
+        <br><br>
+
+        I don't know if words will ever be enough
+        to explain how special you are to me.
+        <br><br>
+
+        I Promise you Krisha to 
+        hold your hand, be with you in Ups and Downs of life and to love you till infinity
+        <br><br>
+
+        I want to make you smiling,
+        never stop dreaming,
+        and never forget how wonderful you are my Queen.
+        <br><br>
+
+        And if there's one thing I want you to remember,
+        it's this:
+        <br><br>
+
+        The universe may be enormous,
+        but my favourite place in it is wherever
+        I feel home
+        <br><br>
+
+        And that's you, Krisha.
+        <br><br>
+
+        Happy Birthday, once again. ❤️
+        <br><br>
+
+        With all my love,<br>
+        Yours ❤️
+      </p>
+    </div>
+
+    <button onclick="goTo('finalScene')">
+      One final surprise ✨
+    </button>
+</section>
+
+<!-- SCENE 6 -->
+<section id="finalScene">
+    <div class="subtitle">To my favourite universe</div>
+
+    <h1>Keep Shining, Dr.Krisha ✨</h1>
+
+    <p>
+      If I could give you one gift,
+      it would be the ability to see yourself
+      through my eyes.
+      <br><br>
+      Then you would understand just how
+      precious you are.
+      <br><br>
+      Happy Birthday, my soulmate. ❤️
+    </p>
+
+    <h2 style="margin-top:35px;">
+      You are my Home. 🏡
+    </h2>
+    <img src="final-photo.jpeg"
+     alt="My favourite person"
+     style="
+       width: min(350px, 85vw);
+       max-height: 450px;
+       object-fit: cover;
+       border-radius: 20px;
+       margin: 30px auto;
+       box-shadow: 0 0 35px #ff68c5;
+     ">
+    <button onclick="celebrate()">
+      Send you a thousand hearts ❤️
+    </button>
+</section>
+
+<footer>
+    Made with love, just for Krisha. ❤️
+    <br>
+    One universe. One special person.
+</footer>
+
+<script>
+// Move the camera through the same galaxy while the next scene comes forward.
+let isTransitioning = false;
+
+function goTo(id) {
+    if (isTransitioning) return;
+
+    const currentScene = document.querySelector("section.scene-active");
+    const nextScene = document.getElementById(id);
+
+    if (!currentScene || !nextScene || currentScene === nextScene) return;
+
+    isTransitioning = true;
+    document.body.classList.remove("camera-zooming");
+    void document.body.offsetWidth; // restart the camera animation
+    document.body.classList.add("camera-zooming");
+    currentScene.classList.add("scene-exit");
+
+    // At the deepest point of the zoom, reveal the next piece of the story.
+    setTimeout(() => {
+        currentScene.classList.remove("scene-active", "scene-exit");
+        nextScene.classList.add("scene-active", "scene-enter");
+        if (id === "finalScene") {
+            document.body.classList.add("final-photo-mode");
+}
+    
+        nextScene.scrollTop = 0;
+    }, 680);
+
+    setTimeout(() => {
+        nextScene.classList.remove("scene-enter");
+        document.body.classList.remove("camera-zooming");
+        isTransitioning = false;
+    }, 1700);
+}
+// Background Music
+const music = document.getElementById("bgMusic");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.currentTime = 115;
+        music.play();
+        document.getElementById("musicButton").innerText = "🔊";
+    } else {
+        music.pause();
+        document.getElementById("musicButton").innerText = "🎵";
+    }
+}
+// Birthday candle
+let candleBlown = false;
+
+function blowCandle() {
+    if (candleBlown) return;
+
+    document.getElementById("flame").style.display = "none";
+
+    document.getElementById("candleMessage").innerText =
+        "May all your beautiful wishes come true, Krisha! ❤️";
+
+    candleBlown = true;
+}
+
+// Reasons she is special
+const reasons = [
+    "There's something beautiful about the way you make ordinary moments feel special. ❤️",
+    "Your smile can make even an ordinary day feel a little magical.",
+    "You have a beautiful way of being yourself. Never lose that.",
+    "I love the little things that make you uniquely YOU.",
+    "Even when words fail, your presence can feel like home.",
+    "You deserve all the happiness this universe has to offer.",
+    "And honestly, I could never fit all the reasons into one website. ❤️"
+];
+
+let reasonIndex = 0;
+
+function nextReason() {
+    reasonIndex = (reasonIndex + 1) % reasons.length;
+
+    document.getElementById("reasonText").innerText =
+        reasons[reasonIndex];
+}
+
+// Open birthday letter
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+
+    document.querySelector(".envelope").innerText = "💖";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💕", "💗", "✨"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 700);
+
+// Final celebration
+function celebrate() {
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createHeart, i * 80);
+    }
+
+    alert("Happy Birthday, Krisha! ❤️ You are loved!");
+}
+
+// Animated star background
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = Array.from({ length: 150 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        alpha: Math.random()
+    }));
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
+        ctx.fill();
+
+        star.alpha += (Math.random() - 0.5) * 0.08;
+        star.alpha = Math.max(0.2, Math.min(1, star.alpha));
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+drawStars();
+</script>
+
+</body>
+</html>
